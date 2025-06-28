@@ -1,0 +1,104 @@
+/* src/styles/navbar.css */
+
+.navbar {
+    background-color: hsla(0, 0%, 5%, 0.6); /* Adjusted for more transparency */
+    padding: 1rem 2.5rem;
+    color: var(--color-light-text); /* Light text from global variables */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 3px 18px hsla(0, 0%, 0%, 0.3);
+
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    box-sizing: border-box;
+    backdrop-filter: blur(4px); /* subtle glass effect */
+}
+
+.navbar-brand a {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.9rem;
+    font-weight: 800;
+    color: var(--color-light-text); /* Light text from global variables */
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.navbar-brand a:hover {
+    color: var(--color-accent-secondary); /* Vibrant Violet on hover */
+}
+
+.navbar-links {
+    display: flex;
+    gap: 30px;
+}
+
+.navbar-links li a {
+    color: var(--color-medium-grey); /* Medium grey for inactive links */
+    font-size: 1.15rem;
+    font-weight: 600;
+    text-decoration: none;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.navbar-links li a:hover {
+    color: var(--color-light-text); /* Light text on hover */
+}
+
+.navbar-links li a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2.5px;
+    display: block;
+    margin-top: 6px;
+    right: 0;
+    background: var(--color-accent-secondary); /* Vibrant Violet for underline */
+    transition: width 0.3s ease;
+}
+
+.navbar-links li a:hover::after {
+    width: 100%;
+    left: 0;
+    background: var(--color-accent-secondary); /* Vibrant Violet for underline */
+}
+
+/* Styles for buttons within the navbar */
+.navbar-button {
+    padding: 0.7rem 1.2rem;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    margin-left: 15px; /* Spacing from links */
+}
+
+.navbar-button-primary {
+    background-color: var(--color-accent-primary); /* Dark Violet background */
+    color: white;
+    box-shadow: 0 3px 10px hsla(0, 0%, 0%, 0.4);
+}
+
+.navbar-button-primary:hover {
+    background-color: hsl(280, 50%, 25%); /* Slightly lighter violet on hover */
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px hsla(0, 0%, 0%, 0.5);
+}
+
+.navbar-button-secondary {
+    background-color: transparent;
+    color: var(--color-accent-secondary); /* Vibrant Violet text */
+    border: 2px solid var(--color-accent-secondary); /* Vibrant Violet border */
+}
+
+.navbar-button-secondary:hover {
+    background-color: hsla(280, 70%, 50%, 0.1); /* Light violet background on hover */
+    color: var(--color-light-text); /* Light text on hover */
+    border-color: var(--color-light-text); /* Light border on hover */
+    transform: translateY(-2px);
+}

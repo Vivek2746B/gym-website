@@ -1,0 +1,98 @@
+.analytics-container {
+  padding: 4rem 2rem;
+  background-color: #0e0e0e;
+  color: #ffffff;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.analytics-heading {
+  font-size: 2.8rem;
+  font-weight: 900;
+  text-align: center;
+  color: #a259ff;
+  margin-bottom: 0.5rem;
+}
+
+.analytics-subtext {
+  text-align: center;
+  color: #cccccc;
+  margin-bottom: 2.5rem;
+  font-size: 1.1rem;
+}
+
+/* ─────────── Sections ─────────── */
+.analytics-section {
+  background-color: #1a1a1a;
+  border: 2px solid #333;
+  border-radius: 12px;
+  padding: 1.8rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 0 15px rgba(162, 89, 255, 0.15);
+}
+
+.analytics-section h2 {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #a259ff;
+  margin-bottom: 1rem;
+}
+
+.analytics-section ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.analytics-section li {
+  margin-bottom: 0.75rem;
+  font-size: 1.05rem;
+}
+
+.analytics-section li strong {
+  color: #ffde59;
+}
+
+/* ─────────── Full Report Section ─────────── */
+.full-report {
+  background-color: #131313;
+  border-left: 6px solid #2ed573;
+  padding: 2rem;
+  margin-top: 3rem;
+  font-size: 1.05rem;
+  line-height: 1.8;
+  box-shadow: inset 0 0 10px rgba(46, 213, 115, 0.1);
+}
+
+.full-report h2 {
+  color: #2ed573;
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.full-report p {
+  margin-bottom: 1rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .analytics-container {
+    padding: 2rem 1rem;
+  }
+
+  .analytics-heading {
+    font-size: 2rem;
+  }
+
+  .analytics-section h2,
+  .full-report h2 {
+    font-size: 1.3rem;
+  }
+
+  .analytics-subtext {
+    font-size: 0.95rem;
+  }
+
+  .analytics-section,
+  .full-report {
+    padding: 1.2rem;
+  }
+}

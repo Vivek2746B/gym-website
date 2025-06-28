@@ -1,0 +1,411 @@
+/* src/styles/arena.css */
+
+/* Import global color variables and common styles */
+@import './global.css';
+
+/* Keyframe Animations (assuming these are in global.css, but copied here for self-containment if this file were standalone) */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+@keyframes smokeEffect {
+    0% {
+        transform: scale(1) translateX(0%) translateY(0%);
+        opacity: 0.08;
+    }
+    25% {
+        transform: scale(1.02) translateX(1%) translateY(1%);
+        opacity: 0.1;
+    }
+    50% {
+        transform: scale(1.04) translateX(-1%) translateY(0%);
+        opacity: 0.12;
+    }
+    75% {
+        transform: scale(1.02) translateX(1%) translateY(-1%);
+        opacity: 0.1;
+    }
+    100% {
+        transform: scale(1) translateX(0%) translateY(0%);
+        opacity: 0.08;
+    }
+}
+@keyframes backgroundPan {
+    0% {
+        background-position: 0% 0%;
+        background-size: 120% 120%;
+    }
+    25% {
+        background-position: 20% 80%;
+        background-size: 125% 125%;
+    }
+    50% {
+        background-position: 80% 20%;
+        background-size: 130% 130%;
+    }
+    75% {
+        background-position: 20% 0%;
+        background-size: 125% 125%;
+    }
+    100% {
+        background-position: 0% 0%;
+        background-size: 120% 120%;
+    }
+}
+@keyframes glitch {
+    0% {
+        transform: translate(0);
+    }
+    20% {
+        transform: translate(-2px, 2px);
+    }
+    40% {
+        transform: translate(-2px, -2px);
+    }
+    60% {
+        transform: translate(2px, 2px);
+    }
+    80% {
+        transform: translate(2px, -2px);
+    }
+    100% {
+        transform: translate(0);
+    }
+}
+
+
+/* General page container for arena page */
+.arena-container.page-container {
+    max-width: 1000px; /* Slightly wider for arena feel */
+    margin: 80px auto 50px auto;
+    padding: 60px 70px; /* Increased padding */
+    background-color: hsla(0, 0%, 8%, 0.98); /* Deeper, more opaque dark background */
+    border-radius: 25px; /* More rounded overall container */
+    box-shadow: 0 18px 60px hsla(0, 0%, 0%, 0.6); /* Stronger, more dramatic shadow */
+    text-align: center;
+    backdrop-filter: blur(12px); /* Enhanced blur for a sleek, modern feel */
+    border: 3px solid var(--color-accent-secondary); /* Vibrant violet border */
+    animation: fadeIn 1.5s ease-out forwards;
+    opacity: 0;
+    animation-delay: 0.4s;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Headings specific to Arena Page */
+.arena-container h1 {
+    font-size: 4.2rem;
+    color: var(--color-light-text);
+    margin-bottom: 30px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    line-height: 1.1;
+    text-shadow: 0 0 20px hsla(280, 70%, 70%, 0.8), 0 0 35px hsla(280, 70%, 70%, 0.6);
+    animation: fadeInUp 1s ease-out forwards;
+    animation-delay: 0.5s;
+}
+
+.arena-container p {
+    font-size: 1.45rem;
+    color: var(--color-light-text);
+    line-height: 1.8;
+    margin-bottom: 70px;
+    max-width: 750px;
+    margin-left: auto;
+    margin-right: auto;
+    font-weight: 500;
+    text-shadow: 0 0 8px hsla(0, 0%, 0%, 0.4);
+    animation: fadeInUp 1s ease-out forwards;
+    animation-delay: 0.7s;
+}
+
+/* Arena Cards Section */
+.arena-cards-section {
+    display: flex;
+    gap: 30px; /* Increased gap */
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 50px 0; /* More vertical margin */
+}
+
+.arena-card {
+    background: var(--gradient-button-primary); /* Using the primary button gradient for consistency */
+    color: white;
+    padding: 30px 40px; /* More generous padding */
+    border-radius: 20px; /* More rounded corners */
+    font-weight: bold;
+    text-align: center;
+    box-shadow: 0 12px 30px hsla(0, 0%, 0%, 0.5), /* Deeper shadow */
+                0 0 20px hsla(280, 70%, 50%, 0.3); /* Subtle violet glow */
+    cursor: pointer;
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out, background 0.3s ease-in-out;
+    position: relative;
+    overflow: hidden;
+    flex: 1; /* Allow cards to grow */
+    min-width: 280px; /* Minimum width for responsiveness */
+    max-width: 350px; /* Max width to control card size in flex container */
+    isolation: isolate; /* For proper z-index with pseudo-elements */
+}
+
+.arena-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        45deg,
+        hsla(280, 70%, 50%, 0.1), /* Slightly more visible overlay */
+        transparent 50%,
+        hsla(280, 70%, 50%, 0.1)
+    );
+    opacity: 0;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    z-index: -1;
+    transform: scale(0.8); /* Start smaller */
+}
+
+.arena-card:hover::before {
+    opacity: 1;
+    transform: scale(1); /* Expand on hover */
+}
+
+.arena-card:hover {
+    transform: translateY(-10px) scale(1.03); /* More pronounced lift and scale */
+    background: var(--gradient-button-primary-hover); /* Reverse gradient on hover */
+    box-shadow: 0 20px 45px hsla(0, 0%, 0%, 0.6),
+                0 0 30px hsla(280, 70%, 50%, 0.5); /* Stronger glow on hover */
+}
+
+/* Arena Quote Block */
+.arena-quote-block {
+    background-color: hsla(0, 0%, 15%, 0.9); /* Consistent darker background */
+    color: var(--color-light-text);
+    font-style: italic;
+    padding: 40px 50px; /* More padding */
+    margin: 50px auto; /* Centered with more margin */
+    border-left: 8px solid var(--color-accent-secondary); /* Thicker, vibrant violet border */
+    border-radius: 20px; /* Rounded corners */
+    box-shadow: 0 10px 30px hsla(0, 0%, 0%, 0.4),
+                0 0 15px hsla(280, 70%, 50%, 0.2); /* Subtle violet glow */
+    position: relative;
+    overflow: hidden;
+    text-align: left; /* Align quote text left */
+    font-size: 1.25rem; /* Larger font size */
+    line-height: 1.7;
+}
+
+.arena-quote-block::before {
+    content: '“'; /* Opening quote mark */
+    font-family: serif; /* Use a serif font for quotes for classic look */
+    font-size: 8em; /* Very large quote */
+    color: hsla(280, 70%, 50%, 0.1); /* Very light, translucent violet */
+    position: absolute;
+    top: -30px;
+    left: 10px;
+    z-index: 0;
+    line-height: 1;
+    pointer-events: none;
+}
+
+.arena-quote-block::after {
+    content: '”'; /* Closing quote mark */
+    font-family: serif;
+    font-size: 8em;
+    color: hsla(280, 70%, 50%, 0.1);
+    position: absolute;
+    bottom: -60px;
+    right: 10px;
+    z-index: 0;
+    line-height: 1;
+    pointer-events: none;
+}
+
+.arena-quote-block p {
+    position: relative;
+    z-index: 1; /* Ensure text is above pseudo-elements */
+    margin: 0; /* Remove default paragraph margin */
+}
+
+
+/* Arena Progress Section */
+.arena-progress-section {
+    text-align: center;
+    margin-top: 60px; /* More top margin */
+    padding: 30px;
+    background-color: hsla(0, 0%, 12%, 0.8); /* Slightly lighter dark background */
+    border-radius: 15px;
+    box-shadow: 0 8px 25px hsla(0, 0%, 0%, 0.3);
+    border: 1px solid hsla(280, 50%, 30%, 0.4);
+}
+
+.arena-progress-section h2 {
+    font-size: 2.8rem;
+    color: var(--color-accent-secondary); /* Vibrant violet heading */
+    margin-bottom: 30px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-shadow: 0 0 10px hsla(280, 70%, 70%, 0.5);
+}
+
+.arena-progress-image {
+    width: 100%;
+    max-width: 700px; /* Slightly larger max-width */
+    height: auto; /* Maintain aspect ratio */
+    border-radius: 20px; /* More rounded corners */
+    box-shadow: 0 15px 40px hsla(0, 0%, 0%, 0.6); /* Deeper, more dramatic shadow */
+    border: 3px solid var(--color-accent-primary); /* Dark violet border */
+    transition: transform 0.4s ease-out, box-shadow 0.4s ease;
+}
+
+.arena-progress-image:hover {
+    transform: scale(1.02) rotateZ(0.5deg); /* Subtle scale and rotation on hover */
+    box-shadow: 0 20px 50px hsla(0, 0%, 0%, 0.7); /* Even deeper shadow on hover */
+}
+
+
+/* Media Queries */
+@media (max-width: 1024px) {
+    .arena-container.page-container {
+        padding: 50px;
+        max-width: 90%;
+    }
+    .arena-container h1 {
+        font-size: 3.5rem;
+    }
+    .arena-container p {
+        font-size: 1.3rem;
+    }
+    .arena-cards-section {
+        gap: 25px;
+    }
+    .arena-card {
+        padding: 25px 35px;
+        min-width: 250px;
+        max-width: 320px;
+    }
+    .arena-quote-block {
+        padding: 30px 40px;
+        font-size: 1.15rem;
+    }
+    .arena-quote-block::before, .arena-quote-block::after {
+        font-size: 6em;
+    }
+    .arena-progress-section h2 {
+        font-size: 2.4rem;
+    }
+    .arena-progress-image {
+        max-width: 600px;
+    }
+}
+
+@media (max-width: 768px) {
+    .arena-container.page-container {
+        padding: 40px 30px;
+        border-radius: 15px;
+    }
+    .arena-container h1 {
+        font-size: 3rem;
+        margin-bottom: 25px;
+    }
+    .arena-container p {
+        font-size: 1.15rem;
+        margin-bottom: 50px;
+    }
+    .arena-cards-section {
+        flex-direction: column; /* Stack cards vertically */
+        align-items: center;
+        gap: 20px;
+    }
+    .arena-card {
+        width: 90%; /* Take more width on smaller screens */
+        max-width: 400px; /* Constrain max width */
+        padding: 25px 30px;
+        border-radius: 15px;
+    }
+    .arena-quote-block {
+        padding: 25px 30px;
+        font-size: 1.05rem;
+        margin: 40px auto;
+        border-left: 6px solid var(--color-accent-secondary);
+    }
+    .arena-quote-block::before, .arena-quote-block::after {
+        font-size: 5em;
+        top: -20px;
+        left: 5px;
+    }
+    .arena-quote-block::after {
+        bottom: -40px;
+        right: 5px;
+    }
+    .arena-progress-section {
+        margin-top: 50px;
+        padding: 25px;
+    }
+    .arena-progress-section h2 {
+        font-size: 2rem;
+        margin-bottom: 25px;
+    }
+    .arena-progress-image {
+        border-radius: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .arena-container.page-container {
+        padding: 30px 20px;
+        border-radius: 10px;
+    }
+    .arena-container h1 {
+        font-size: 2.5rem;
+    }
+    .arena-container p {
+        font-size: 1rem;
+        margin-bottom: 40px;
+    }
+    .arena-cards-section {
+        gap: 15px;
+    }
+    .arena-card {
+        padding: 20px 25px;
+        border-radius: 12px;
+    }
+    .arena-quote-block {
+        padding: 20px 25px;
+        font-size: 0.95rem;
+        margin: 30px auto;
+        border-left: 5px solid var(--color-accent-secondary);
+    }
+    .arena-quote-block::before, .arena-quote-block::after {
+        font-size: 4em;
+        top: -15px;
+        left: 0px;
+    }
+    .arena-quote-block::after {
+        bottom: -30px;
+        right: 0px;
+    }
+    .arena-progress-section {
+        margin-top: 40px;
+        padding: 20px;
+    }
+    .arena-progress-section h2 {
+        font-size: 1.8rem;
+        margin-bottom: 20px;
+    }
+    .arena-progress-image {
+        border-radius: 10px;
+    }
+}

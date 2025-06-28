@@ -1,0 +1,130 @@
+/* src/styles/footer.css */
+
+.footer {
+    background-color: var(--color-dark-primary); /* Almost Black for the base */
+    color: var(--color-light-text); /* Light grey text */
+    padding: 40px 20px 20px;
+    font-size: 0.95rem;
+    line-height: 1.8;
+    margin-top: 50px;
+    box-shadow: 0 -2px 18px hsla(0, 0%, 0%, 0.7); /* Stronger, more diffused shadow, keeping black */
+}
+
+.footer-content {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    max-width: 1200px;
+    margin: 0 auto;
+    gap: 30px;
+}
+
+.footer-section {
+    flex: 1;
+    min-width: 200px;
+    padding: 10px;
+}
+
+.footer-section h3 {
+    color: var(--color-accent-secondary); /* Vibrant Violet for headings */
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.footer-brand .footer-logo {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--color-accent-secondary); /* Vibrant Violet for logo for a pop */
+    text-decoration: none;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.footer-brand p {
+    color: var(--color-light-text); /* Light text for brand text */
+    margin-bottom: 5px;
+}
+
+.footer-links ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-links ul li {
+    margin-bottom: 10px;
+}
+
+.footer-links ul li a {
+    color: var(--color-light-text); /* Matching general text color */
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-links ul li a:hover {
+    color: var(--color-accent-secondary); /* Vibrant Violet on hover */
+    text-decoration: underline;
+}
+
+.social-icons {
+    display: flex;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.social-icons a {
+    color: var(--color-light-text); /* Matching general text color */
+    font-size: 1.5rem;
+    transition: color 0.3s ease, transform 0.2s ease;
+}
+
+.social-icons a:hover {
+    color: var(--color-accent-secondary); /* Consistent hover color */
+    transform: translateY(-3px);
+}
+
+.footer-contact p {
+    margin-bottom: 10px;
+}
+
+.footer-contact a {
+    color: var(--color-light-text); /* Matching general text color */
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-contact a:hover {
+    color: var(--color-accent-secondary); /* Consistent hover color */
+    text-decoration: underline;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 20px;
+    margin-top: 30px;
+    border-top: 1px solid hsla(0, 0%, 30%, 0.3); /* Muted dark grey/violet border */
+    color: var(--color-medium-grey); /* Darker, more muted color for copyright */
+    font-size: 0.85rem;
+}
+
+@media (max-width: 768px) {
+    .footer-content {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .footer-section {
+        margin-bottom: 30px;
+        min-width: unset;
+        width: 100%;
+    }
+
+    .social-icons {
+        justify-content: center;
+    }
+}

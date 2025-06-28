@@ -1,0 +1,213 @@
+/* src/styles/track-workouts.css */
+
+/* Import global color variables and common styles */
+@import './global.css';
+
+/* Keyframe Animations (copied for self-containment, ideally global.css should contain these) */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.track-workouts-container.page-container {
+    max-width: 900px;
+    margin: 80px auto 50px auto;
+    padding: 50px 60px; /* Increased padding */
+    background-color: hsla(0, 0%, 12%, 0.95); /* Lighter dark background */
+    border-radius: 20px;
+    box-shadow: 0 12px 45px hsla(0, 0%, 0%, 0.4); /* Deeper shadow */
+    text-align: center;
+    backdrop-filter: blur(10px);
+    border: 2px solid var(--color-accent-primary); /* Dark violet border */
+    animation: fadeIn 1.2s ease-out forwards;
+    opacity: 0;
+    animation-delay: 0.3s;
+}
+
+.track-workouts-heading {
+    font-size: 3.8rem; /* Increased font size */
+    color: var(--color-light-text);
+    margin-bottom: 25px; /* Increased margin */
+    font-weight: 900;
+    letter-spacing: 1.8px; /* Increased letter spacing for more impact */
+    line-height: 1.1;
+    text-shadow: 0 0 15px hsla(280, 70%, 70%, 0.7), 0 0 25px hsla(280, 70%, 70%, 0.5); /* More pronounced violet glow */
+    animation: fadeInUp 1s ease-out forwards;
+    animation-delay: 0.5s;
+}
+
+.track-workouts-intro {
+    font-size: 1.35rem; /* Increased font size */
+    color: var(--color-light-text);
+    line-height: 1.8;
+    margin-bottom: 60px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+    font-weight: 400; /* Slightly bolder font weight */
+    animation: fadeInUp 1s ease-out forwards;
+    animation-delay: 0.7s;
+}
+
+.content-section {
+    margin-top: 50px; /* Increased margin */
+    padding: 30px; /* Increased padding */
+    background-color: hsla(0, 0%, 18%, 0.8); /* Slightly lighter translucent background */
+    border-radius: 15px;
+    box-shadow: 0 6px 20px hsla(0, 0%, 0%, 0.3);
+    border: 1px solid hsla(280, 50%, 30%, 0.4); /* Violet border */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    /* text-align: left; - Removed as images/paragraphs should be centered by default */
+}
+
+.content-section:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px hsla(0, 0%, 0%, 0.45);
+}
+
+.content-section h3 {
+    font-size: 2.2rem;
+    color: var(--color-accent-secondary); /* Vibrant Violet */
+    margin-bottom: 15px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    text-shadow: 1px 1px 3px hsla(0, 0%, 0%, 0.3);
+    text-align: center; /* Center section headings */
+}
+
+.content-section p {
+    font-size: 1.1rem;
+    color: var(--color-light-text);
+    margin-bottom: 25px;
+    line-height: 1.7;
+    text-align: center; /* Center section paragraphs */
+}
+
+/* Styles for images within content sections */
+.content-section img { /* Targeting img directly inside content-section */
+    max-width: 100%;
+    height: auto; /* Maintain aspect ratio */
+    border-radius: 10px;
+    box-shadow: 0 8px 25px hsla(0, 0%, 0%, 0.2);
+    border: 2px solid var(--color-accent-primary); /* Dark violet border */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: block; /* Ensure it behaves as a block element */
+    margin: 20px auto; /* Center the image */
+}
+
+.content-section img:hover {
+    transform: scale(1.02);
+    box-shadow: 0 12px 35px hsla(0, 0%, 0%, 0.3);
+}
+
+/* --- Removed Styles for Workout Logger UI (No longer present in JSX) --- */
+/*
+.workout-logger-ui { ... }
+.workout-logger-ui .form-group { ... }
+.workout-logger-ui .form-group label { ... }
+.workout-logger-ui input[type="text"],
+.workout-logger-ui input[type="number"] { ... }
+.workout-logger-ui input:focus { ... }
+.form-row { ... }
+.form-row .form-group { ... }
+.add-exercise-button { ... }
+.workout-list { ... }
+.workout-item { ... }
+.workout-item:last-child { ... }
+.workout-item:hover { ... }
+.delete-button { ... }
+.delete-button:hover { ... }
+.no-workouts-message { ... }
+*/
+
+
+/* Media Queries */
+@media (max-width: 1024px) {
+    .track-workouts-container.page-container {
+        padding: 40px;
+        max-width: 95%;
+    }
+    .track-workouts-heading {
+        font-size: 3.2rem; /* Adjusted for tablets */
+    }
+    .track-workouts-intro {
+        font-size: 1.2rem; /* Adjusted for tablets */
+    }
+    .content-section {
+        padding: 25px;
+    }
+    .content-section h3 {
+        font-size: 2rem;
+    }
+    /* Removed workout-logger-ui specific media queries */
+    /* .add-exercise-button { ... } */
+    /* .form-row { ... } */
+    /* .form-row .form-group { ... } */
+}
+
+@media (max-width: 768px) {
+    .track-workouts-container.page-container {
+        padding: 30px;
+    }
+    .track-workouts-heading {
+        font-size: 2.8rem; /* Adjusted for smaller tablets */
+    }
+    .track-workouts-intro {
+        font-size: 1.1rem; /* Adjusted for smaller tablets */
+    }
+    .content-section {
+        padding: 20px;
+    }
+    .content-section h3 {
+        font-size: 1.8rem;
+    }
+    .content-section p {
+        font-size: 0.95rem;
+    }
+    /* Removed workout-logger-ui specific media queries */
+    /* .workout-logger-ui { ... } */
+    /* .workout-logger-ui input { ... } */
+    /* .workout-item { ... } */
+    /* .delete-button { ... } */
+}
+
+@media (max-width: 480px) {
+    .track-workouts-container.page-container {
+        padding: 20px;
+    }
+    .track-workouts-heading {
+        font-size: 2.2rem; /* Adjusted for mobile */
+    }
+    .track-workouts-intro {
+        font-size: 1rem; /* Adjusted for mobile */
+    }
+    .content-section {
+        padding: 15px;
+    }
+    .content-section h3 {
+        font-size: 1.5rem;
+    }
+    .content-section p {
+        font-size: 0.9rem;
+    }
+    /* Removed workout-logger-ui specific media queries */
+    /* .workout-logger-ui { ... } */
+    /* .workout-logger-ui input { ... } */
+    /* .add-exercise-button { ... } */
+    /* .workout-item { ... } */
+    /* .delete-button { ... } */
+}

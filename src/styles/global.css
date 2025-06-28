@@ -1,0 +1,775 @@
+:root {
+    --color-dark-primary: hsl(260, 5%, 5%); /* Deeper, slightly blue-black */
+    --color-accent-primary: hsl(280, 60%, 25%); /* Richer, darker violet */
+    --color-accent-secondary: hsl(280, 80%, 60%); /* Brighter, more vibrant violet */
+    --color-light-text: hsl(270, 10%, 95%); /* Slightly purpler white for text */
+    --color-dark-text: hsl(260, 5%, 15%); /* Darker grey with a hint of purple for text on light backgrounds */
+    --color-medium-grey: hsl(270, 5%, 35%); /* Medium dark grey for subtle contrast */
+    --color-card-background: hsla(270, 5%, 98%, 0.98); /* Near white for cards, slightly transparent */
+    --color-section-background: hsla(260, 5%, 90%, 0.96); /* Light translucent grey for sections */
+    --color-quote-accent: hsl(280, 50%, 45%); /* Muted violet, slightly brighter */
+
+    /* New Gradient Variables for consistent use */
+    --gradient-button-primary: linear-gradient(45deg, var(--color-accent-primary) 0%, var(--color-accent-secondary) 100%);
+    --gradient-button-primary-hover: linear-gradient(45deg, var(--color-accent-secondary) 0%, var(--color-accent-primary) 100%);
+}
+
+/* Keyframe Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px); /* More pronounced lift */
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Smoke Effect (Existing and good) */
+@keyframes smokeEffect {
+    0% {
+        transform: scale(1) translateX(0%) translateY(0%);
+        opacity: 0.08;
+    }
+    25% {
+        transform: scale(1.02) translateX(1%) translateY(1%);
+        opacity: 0.1;
+    }
+    50% {
+        transform: scale(1.04) translateX(-1%) translateY(0%);
+        opacity: 0.12;
+    }
+    75% {
+        transform: scale(1.02) translateX(1%) translateY(-1%);
+        opacity: 0.1;
+    }
+    100% {
+        transform: scale(1) translateX(0%) translateY(0%);
+        opacity: 0.08;
+    }
+}
+
+/* Enhanced Background Pan for more depth */
+@keyframes backgroundPan {
+    0% {
+        background-position: 0% 0%;
+        background-size: 120% 120%;
+    }
+    25% {
+        background-position: 20% 80%;
+        background-size: 125% 125%;
+    }
+    50% {
+        background-position: 80% 20%;
+        background-size: 130% 130%;
+    }
+    75% {
+        background-position: 20% 0%;
+        background-size: 125% 125%;
+    }
+    100% {
+        background-position: 0% 0%;
+        background-size: 120% 120%;
+    }
+}
+
+/* Glitch/Distortion Effect for edgy elements */
+@keyframes glitch {
+    0% {
+        transform: translate(0);
+    }
+    20% {
+        transform: translate(-2px, 2px);
+    }
+    40% {
+        transform: translate(-2px, -2px);
+    }
+    60% {
+        transform: translate(2px, 2px);
+    }
+    80% {
+        transform: translate(2px, -2px);
+    }
+    100% {
+        transform: translate(0);
+    }
+}
+
+
+/* General Body Styles for a consistent baseline */
+body {
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: var(--color-dark-primary);
+    color: var(--color-light-text);
+    scroll-behavior: smooth;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: color 0.3s ease;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    outline: none;
+    font-family: 'Montserrat', sans-serif; /* Ensure button font matches body */
+}
+
+
+/* Global Button Styles (Unified and Enhanced) */
+.cta-button {
+    padding: 1rem 2.5rem; /* Larger padding */
+    border-radius: 50px; /* More pill-shaped */
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 1.15rem; /* Slightly larger text */
+    transition: all 0.3s ease-in-out;
+    margin-top: 30px;
+    letter-spacing: 0.5px; /* More refined letter spacing */
+    position: relative;
+    overflow: hidden;
+    isolation: isolate; /* Create new stacking context */
+    box-shadow: 0 5px 20px hsla(0, 0%, 0%, 0.4);
+}
+
+.cta-button::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--gradient-button-primary); /* Use gradient variable */
+    z-index: -1;
+    transition: transform 0.3s ease-in-out;
+}
+
+.cta-button:hover::before {
+    transform: scale(1.05); /* Slight scale on hover for depth */
+}
+
+.cta-button.primary-hero-button {
+    color: white;
+    box-shadow: 0 8px 25px hsla(280, 70%, 50%, 0.4), /* Violet glow shadow */
+                inset 0 0 15px hsla(0, 0%, 0%, 0.5); /* Inner dark shadow */
+}
+
+.cta-button.primary-hero-button:hover {
+    color: var(--color-light-text);
+    background: var(--gradient-button-primary-hover); /* Reverse gradient on hover */
+    transform: translateY(-5px);
+    box-shadow: 0 12px 35px hsla(280, 70%, 50%, 0.6), /* Stronger violet glow */
+                inset 0 0 20px hsla(0, 0%, 0%, 0.7); /* Deeper inner shadow */
+}
+
+.cta-button.secondary-hero-button {
+    background: none; /* No solid background, relies on pseudo-element */
+    color: var(--color-accent-secondary); /* Vibrant Violet text */
+    border: 2px solid var(--color-accent-secondary); /* Vibrant Violet border */
+    box-shadow: none; /* Remove default box shadow */
+}
+
+.cta-button.secondary-hero-button::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50px;
+    background: var(--color-accent-primary); /* Dark violet fill for hover */
+    transform: scaleX(0); /* Start scaled to 0 width */
+    transform-origin: left;
+    transition: transform 0.4s ease-out;
+    z-index: -1;
+}
+
+.cta-button.secondary-hero-button:hover::before {
+    transform: scaleX(1); /* Expand to full width on hover */
+}
+
+.cta-button.secondary-hero-button:hover {
+    color: white; /* Change text color to white on hover */
+    border-color: var(--color-accent-primary); /* Change border to dark violet on hover */
+    transform: translateY(-3px); /* Slight lift */
+    box-shadow: 0 5px 15px hsla(280, 70%, 50%, 0.3); /* Subtle glow */
+}
+
+
+/* Home Container - Main Wrapper */
+.home-container {
+    text-align: center;
+    padding: 0;
+    /* Background image is handled by hero-section */
+}
+
+/* Hero Section */
+.hero-section {
+    position: relative;
+    height: 100vh; /* Full viewport height */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-light-text);
+    text-shadow: 2px 2px 8px hsla(0, 0%, 0%, 0.9); /* Stronger text shadow */
+    background-image: url('https://images.unsplash.com/photo-1549060279-7e163459c660?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+    background-attachment: fixed;
+    margin-top: -60px; /* Account for fixed navbar */
+    z-index: 1;
+    overflow: hidden;
+    animation: backgroundPan 90s linear infinite alternate; /* Slow, continuous movement */
+    perspective: 1500px; /* Stronger 3D perspective */
+    transform-style: preserve-3d;
+}
+
+/* Smoke effect pseudo-element */
+.hero-section::after {
+    content: '';
+    position: absolute;
+    top: -10%;
+    left: -10%;
+    width: 120%;
+    height: 120%;
+    background: radial-gradient(circle at 15% 25%, hsla(280, 70%, 50%, 0.05) 0%, transparent 25%), /* Violet smoke */
+                radial-gradient(circle at 85% 75%, hsla(270, 10%, 95%, 0.03) 0%, transparent 30%), /* Light smoke */
+                radial-gradient(circle at 50% 50%, hsla(280, 50%, 20%, 0.02) 0%, transparent 40%); /* Dark violet smoke */
+    background-size: 100% 100%;
+    filter: blur(10px); /* Slightly more blur */
+    animation: smokeEffect 25s infinite alternate ease-in-out; /* Slightly longer animation */
+    z-index: 0;
+    pointer-events: none;
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: hsla(260, 5%, 8%, 0.88); /* Darker, slightly blue-black overlay */
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 900px; /* Wider content area */
+    padding: 0 30px;
+    transform: translateZ(100px); /* More pronounced separation in 3D */
+    animation: fadeInUp 1.2s ease-out forwards; /* Slower, smoother intro */
+    animation-delay: 0.6s;
+    text-shadow: 0 0 15px hsla(280, 70%, 70%, 0.7); /* Subtle glow for text */
+}
+
+.hero-content h1 {
+    font-size: 5.5rem; /* Larger, more impactful heading */
+    margin-bottom: 25px;
+    font-weight: 900;
+    letter-spacing: 3px; /* Wider letter spacing */
+    line-height: 1.05;
+    text-transform: uppercase; /* All caps for intensity */
+    position: relative;
+    z-index: 1;
+}
+
+.hero-content p {
+    font-size: 1.8rem; /* Larger, more readable paragraph */
+    margin-bottom: 50px;
+    line-height: 1.6;
+    font-weight: 300; /* Lighter weight for contrast */
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+    position: relative;
+    z-index: 1;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap; /* Allow buttons to wrap on smaller screens */
+    justify-content: center;
+    gap: 30px; /* Increased gap */
+    margin-top: 40px;
+    position: relative;
+    z-index: 1;
+}
+
+
+/* Common section styles for magazine layout */
+.content-block {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 50px; /* More space between image and text */
+    padding: 70px 50px; /* More padding */
+    background-color: hsla(260, 5%, 10%, 0.95); /* Darker, more opaque background */
+    backdrop-filter: blur(12px); /* Stronger blur */
+    border-radius: 20px; /* More rounded */
+    box-shadow: 0 15px 50px hsla(0, 0%, 0%, 0.5); /* Deeper shadow */
+    margin: 80px auto; /* More vertical spacing */
+    max-width: 1200px; /* Wider sections */
+    animation: fadeIn 1.2s ease-out forwards;
+    opacity: 0;
+    border: 2px solid var(--color-accent-primary); /* Dark violet border */
+    position: relative;
+    overflow: hidden;
+}
+
+/* Subtle gradient overlay for sections */
+.content-block::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        135deg,
+        hsla(280, 70%, 50%, 0.05),
+        transparent 50%,
+        hsla(280, 70%, 50%, 0.05)
+    );
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    z-index: 0;
+}
+
+.content-block:hover::before {
+    opacity: 1;
+}
+
+
+/* Alternating border-radius and animation delays for magazine effect */
+.content-block:nth-child(odd) {
+    border-top-left-radius: 120px; /* More pronounced radius */
+    border-bottom-right-radius: 120px;
+    animation-delay: 0.6s;
+    flex-direction: row;
+}
+
+.content-block:nth-child(even) {
+    border-top-right-radius: 120px;
+    border-bottom-left-radius: 120px;
+    text-align: right;
+    animation-delay: 0.7s;
+    flex-direction: row-reverse;
+}
+
+
+.content-image-wrapper {
+    flex: 1;
+    min-width: 350px; /* Larger minimum width */
+    max-width: 55%; /* Allow image to take more space */
+    border-radius: 15px; /* More rounded image container */
+    overflow: hidden;
+    box-shadow: 0 10px 25px hsla(0, 0%, 0%, 0.3); /* Deeper shadow */
+    border: 2px solid var(--color-accent-secondary); /* Vibrant violet border */
+    transition: transform 0.4s ease-out, box-shadow 0.4s ease;
+}
+
+.content-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 15px;
+    object-fit: cover;
+    transition: transform 0.6s ease-out; /* Slower, smoother zoom */
+}
+
+.content-image-wrapper:hover {
+    transform: scale(1.02) rotate(1deg); /* Slight rotation on hover for dynamism */
+    box-shadow: 0 15px 35px hsla(0, 0%, 0%, 0.45);
+}
+
+.content-image-wrapper:hover .content-image {
+    transform: scale(1.1); /* More pronounced zoom */
+}
+
+.content-text-wrapper {
+    flex: 1;
+    max-width: 45%; /* Adjusted max width */
+    padding: 30px; /* More inner padding */
+}
+
+.content-text-wrapper h2 {
+    font-size: 3rem; /* Larger heading */
+    color: var(--color-accent-secondary); /* Vibrant Violet */
+    margin-bottom: 25px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-shadow: 0 0 10px hsla(280, 70%, 70%, 0.5); /* Violet glow for headings */
+}
+
+.content-text-wrapper p {
+    font-size: 1.25rem; /* Larger, more readable paragraphs */
+    color: var(--color-light-text);
+    line-height: 1.7;
+    font-weight: 300;
+}
+
+
+/* Testimonials Section Specifics (Masonry Layout) */
+.testimonials-section {
+    padding: 70px 50px;
+    background-color: hsla(260, 5%, 10%, 0.95); /* Darker background */
+    backdrop-filter: blur(12px);
+    border-radius: 20px;
+    border-top-left-radius: 120px; /* Consistent with content blocks */
+    border-bottom-left-radius: 20px;
+    border-top-right-radius: 20px;
+    border-bottom-right-radius: 20px;
+    max-width: 1200px;
+    margin: 80px auto;
+    box-shadow: 0 15px 50px hsla(0, 0%, 0%, 0.5);
+    animation: fadeIn 1.2s ease-out forwards;
+    animation-delay: 1s;
+    opacity: 0;
+    border: 2px solid var(--color-accent-primary);
+}
+
+.testimonials-section h2 {
+    font-size: 3.2rem; /* Larger, more impactful heading */
+    color: var(--color-light-text); /* Light text for contrast */
+    margin-bottom: 50px;
+    font-weight: 900;
+    text-align: center;
+    letter-spacing: 1.5px;
+    text-shadow: 0 0 15px hsla(280, 70%, 70%, 0.7); /* Violet glow */
+}
+
+.remarks-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); /* Larger min-width for cards */
+    grid-auto-rows: auto; /* Ensures items take up only as much height as needed */
+    align-items: start; /* Aligns items to the start of their grid area */
+    gap: 40px; /* Increased gap between cards */
+    margin-bottom: 50px;
+    padding: 0;
+}
+
+.remark-item {
+    background-color: hsla(260, 5%, 15%, 0.9); /* Slightly lighter inner dark for contrast */
+    border-radius: 25px; /* More rounded cards */
+    padding: 45px; /* More generous padding */
+    box-shadow: 0 12px 40px hsla(0, 0%, 0%, 0.5); /* Deeper shadow for 3D feel */
+    border: 2px solid hsla(280, 50%, 35%, 0.7); /* Clearer violet border */
+    text-align: center;
+    transition: transform 0.5s ease, box-shadow 0.5s ease, background-color 0.5s ease;
+    position: relative;
+    overflow: hidden;
+    height: auto; /* Ensure height adapts to content */
+    display: flex; /* Use flex to control internal alignment */
+    flex-direction: column;
+    justify-content: space-between; /* Pushes author to bottom if content varies */
+    animation: fadeInUp 0.8s ease-out forwards; /* Fade in individual cards */
+    animation-delay: var(--delay-factor, 0s); /* Use a custom property for staggered delay */
+}
+
+/* Staggered animation for masonry items */
+.remarks-grid .remark-item:nth-child(1) { --delay-factor: 0.1s; }
+.remarks-grid .remark-item:nth-child(2) { --delay-factor: 0.2s; }
+.remarks-grid .remark-item:nth-child(3) { --delay-factor: 0.3s; }
+.remarks-grid .remark-item:nth-child(4) { --delay-factor: 0.4s; }
+/* Add more as needed for more items */
+
+
+.remark-item::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        135deg,
+        hsla(280, 70%, 50%, 0.08), /* More visible violet overlay */
+        transparent 50%,
+        hsla(280, 70%, 50%, 0.08)
+    );
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    z-index: 0;
+}
+
+.remark-item:hover::before {
+    opacity: 1;
+}
+
+.remark-item:hover {
+    transform: translateY(-15px) scale(1.03) rotateZ(-0.5deg); /* More dramatic lift, scale, and subtle rotation */
+    box-shadow: 0 25px 60px hsla(0, 0%, 0%, 0.7); /* Even deeper shadow */
+    background-color: hsla(260, 5%, 20%, 0.95); /* More noticeable background change */
+}
+
+
+.testimonial-image {
+    width: 120px; /* Larger image */
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 0 auto 20px auto; /* Centered with more bottom margin */
+    border: 4px solid var(--color-accent-secondary); /* Thicker, vibrant violet border */
+    box-shadow: 0 5px 15px hsla(0, 0%, 0%, 0.2);
+    transition: transform 0.4s ease, border-color 0.4s ease;
+    display: block; /* Ensure centering works */
+}
+
+.remark-item:hover .testimonial-image {
+    transform: scale(1.15) rotateZ(3deg); /* More pronounced scale and rotation */
+    border-color: var(--color-accent-primary); /* Change border color on hover */
+}
+
+.remark-icon {
+    font-size: 3.8rem; /* Even larger icon */
+    color: var(--color-accent-secondary); /* Vibrant Violet */
+    margin-bottom: 25px;
+    display: block;
+    text-shadow: 0 0 15px hsla(280, 70%, 70%, 0.8), 0 0 25px hsla(280, 70%, 70%, 0.5); /* Stronger glow */
+    animation: glitch 2s infinite alternate ease-in-out; /* Apply subtle glitch effect to icons */
+}
+
+.remark-text {
+    font-size: 1.25rem; /* Larger, more impactful text */
+    color: var(--color-light-text);
+    font-style: italic;
+    margin-bottom: 25px;
+    line-height: 1.8;
+    flex-grow: 1; /* Allow text to take available space */
+}
+
+.remark-author {
+    font-size: 1.15rem; /* Larger author text */
+    color: var(--color-accent-primary); /* Dark Violet */
+    font-weight: 700;
+    text-shadow: 1px 1px 4px hsla(0, 0%, 0%, 0.5);
+    margin-top: 15px; /* Ensure space above author */
+}
+
+
+/* --- Media Queries for Responsiveness --- */
+
+/* For screens smaller than 1024px (e.g., larger tablets, small laptops) */
+@media (max-width: 1024px) {
+    .hero-section {
+        height: 80vh;
+    }
+    .hero-content h1 {
+        font-size: 4.5rem;
+        letter-spacing: 2px;
+    }
+    .hero-content p {
+        font-size: 1.6rem;
+    }
+    .hero-buttons {
+        gap: 20px;
+    }
+    .cta-button {
+        padding: 0.9rem 2.2rem;
+        font-size: 1.05rem;
+    }
+
+    .content-block {
+        padding: 60px 40px;
+        max-width: 95%;
+        gap: 40px;
+    }
+    .content-image-wrapper {
+        min-width: 300px;
+        max-width: 50%;
+    }
+    .content-text-wrapper h2 {
+        font-size: 2.5rem;
+    }
+    .content-text-wrapper p {
+        font-size: 1.15rem;
+    }
+
+    .testimonials-section {
+        padding: 60px 40px;
+        max-width: 95%;
+    }
+    .testimonials-section h2 {
+        font-size: 2.8rem;
+    }
+    .remarks-grid {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 30px;
+    }
+    .remark-item {
+        padding: 35px;
+    }
+    .testimonial-image {
+        width: 100px;
+        height: 100px;
+    }
+    .remark-icon {
+        font-size: 3rem;
+    }
+    .remark-text {
+        font-size: 1.15rem;
+    }
+    .remark-author {
+        font-size: 1rem;
+    }
+}
+
+/* For screens smaller than 768px (e.g., tablets in portrait, large phones) */
+@media (max-width: 768px) {
+    .hero-section {
+        height: 75vh;
+    }
+    .hero-content h1 {
+        font-size: 3.5rem;
+        letter-spacing: 1.5px;
+    }
+    .hero-content p {
+        font-size: 1.4rem;
+        margin-bottom: 40px;
+    }
+    .hero-buttons {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .cta-button {
+        padding: 0.8rem 2rem;
+        font-size: 1rem;
+        width: 80%; /* Make buttons take more width */
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .content-block {
+        flex-direction: column; /* Stack image and text vertically */
+        text-align: center;
+        gap: 30px;
+        padding: 50px 30px;
+        margin: 60px auto;
+        border-radius: 15px;
+        border-top-left-radius: 100px; /* Retain some asymmetry */
+        border-bottom-right-radius: 100px;
+        /* Reset for even child as well */
+        &.content-block:nth-child(even) {
+            flex-direction: column;
+            text-align: center;
+            border-top-right-radius: 100px;
+            border-bottom-left-radius: 100px;
+        }
+    }
+    .content-image-wrapper {
+        min-width: unset;
+        max-width: 90%; /* Allow image to take most of the width */
+    }
+    .content-text-wrapper {
+        max-width: 100%;
+        padding: 0;
+    }
+    .content-text-wrapper h2 {
+        font-size: 2.2rem;
+        margin-bottom: 20px;
+    }
+    .content-text-wrapper p {
+        font-size: 1.05rem;
+        margin-bottom: 25px;
+    }
+
+    .testimonials-section {
+        padding: 50px 30px;
+        margin: 60px auto;
+        border-radius: 15px;
+        border-top-left-radius: 100px; /* Retain asymmetry */
+        border-bottom-left-radius: 15px;
+    }
+    .testimonials-section h2 {
+        font-size: 2.5rem;
+        margin-bottom: 40px;
+    }
+    .remarks-grid {
+        grid-template-columns: 1fr; /* Single column on phones */
+        gap: 25px;
+    }
+    .remark-item {
+        padding: 30px;
+        margin: 0 auto; /* Center individual cards */
+        max-width: 450px; /* Max width for individual cards */
+    }
+    .testimonial-image {
+        width: 90px;
+        height: 90px;
+    }
+    .remark-icon {
+        font-size: 3rem;
+    }
+    .remark-text {
+        font-size: 1.1rem;
+    }
+    .remark-author {
+        font-size: 1rem;
+    }
+}
+
+/* For screens smaller than 480px (e.g., small phones) */
+@media (max-width: 480px) {
+    .hero-section {
+        height: 70vh;
+    }
+    .hero-content h1 {
+        font-size: 2.8rem;
+        letter-spacing: 1px;
+    }
+    .hero-content p {
+        font-size: 1.2rem;
+        margin-bottom: 30px;
+    }
+    .cta-button {
+        padding: 0.7rem 1.8rem;
+        font-size: 0.95rem;
+        width: 90%;
+    }
+
+    .content-block {
+        padding: 40px 20px;
+        margin: 50px auto;
+        gap: 20px;
+    }
+    .content-text-wrapper h2 {
+        font-size: 2rem;
+    }
+    .content-text-wrapper p {
+        font-size: 1rem;
+    }
+    .content-image-wrapper {
+        border-radius: 10px; /* More symmetrical for smaller screens */
+    }
+
+    .testimonials-section {
+        padding: 40px 20px;
+        margin: 50px auto;
+        border-radius: 10px;
+        border-top-left-radius: 80px; /* Adjusted asymmetry */
+    }
+    .testimonials-section h2 {
+        font-size: 2rem;
+        margin-bottom: 30px;
+    }
+    .remark-item {
+        padding: 25px;
+    }
+    .testimonial-image {
+        width: 80px;
+        height: 80px;
+    }
+    .remark-icon {
+        font-size: 2.5rem;
+    }
+    .remark-text {
+        font-size: 1rem;
+    }
+    .remark-author {
+        font-size: 0.9rem;
+    }
+}
