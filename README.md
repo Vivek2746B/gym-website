@@ -1,13 +1,13 @@
 <div align="center">
 
-<h1>Gym Website</h1>
+<h1>HUNGER &mdash; Gym Website</h1>
 
-<p>A multi-page fitness website built with React and Vite.</p>
+<p>A multi-page fitness website, hand-built with React and Vite.</p>
 
 <p>
   <img src="https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black" />
   <img src="https://img.shields.io/badge/React%20Router-7-CA4245?style=flat-square&logo=reactrouter&logoColor=white" />
-  <img src="https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white" />
+  <img src="https://img.shields.io/badge/Vite-6-646CFF?style=flat-square&logo=vite&logoColor=white" />
   <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black" />
   <img src="https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white" />
 </p>
@@ -16,17 +16,40 @@
 
 ---
 
+> **Front-end demo.** This is a static website built to practise React, routing and
+> layout. The gym, its plans, prices and all the numbers on the tracking pages are
+> made-up sample content, written by hand to show how a real gym site would look.
+> There is no backend and nothing is saved &mdash; the forms and the workout logger
+> are laid out but not wired to any storage.
+
 ## About
 
-- A front-end website for a gym, built as a learning project.
-- Split into separate pages, with navigation handled by React Router.
-- Built from reusable components, with styles kept in their own folder.
+- One of my early React projects, written from scratch without a template.
+- Twelve pages covering the gym's front pages and a mock member journey.
+- Navigation handled by React Router, with a shared Navbar and Footer.
+- One stylesheet per page, plus a shared `global.css`.
 
-## Highlights
+## Pages
 
-- **Page routing** set up in one place, in `App.jsx`.
-- **Reusable components** shared across pages.
-- **Fast dev setup** with Vite and ESLint.
+| Page | What's on it |
+|---|---|
+| **Home** | Hero section and entry points into the member journey |
+| **About** | The gym's story and training philosophy |
+| **Contact** | Location, membership plans and current offers |
+| **Arena** | Hub linking the tracking and nutrition pages |
+| **User Details** | Sign-up form &mdash; name, goal and experience level |
+| **Workout Logger** | A 6-day split with set, rep and weight fields per exercise |
+| **Track Workouts / Progress Tracker** | Entry points into the tracking flow |
+| **Progress Analytics** | A sample six-month progress report |
+| **Nutrition Plan / Meal Plans** | Sample meal plans and macro guidance |
+| **Daily Motivation** | Rotating motivational content |
+
+## Built With
+
+- **React 19** with function components and hooks
+- **React Router 7** for page navigation
+- **Vite 6** as the build tool, with ESLint configured
+- **Plain CSS**, one stylesheet per page
 
 ## Project Structure
 
@@ -34,9 +57,9 @@
 gym-website/
 ├── public/
 ├── src/
-│   ├── components/   # Reusable UI parts
+│   ├── components/   # Navbar, Footer
 │   ├── pages/        # One file per page
-│   ├── styles/       # Stylesheets
+│   ├── styles/       # One stylesheet per page, plus global.css
 │   ├── App.jsx       # Page routes
 │   └── index.jsx
 ├── index.html
@@ -61,6 +84,13 @@ Then open the address Vite prints, usually `http://localhost:5173`.
 | `npm run build` | Builds for production |
 | `npm run preview` | Previews the production build |
 | `npm run lint` | Checks the code with ESLint |
+
+## Known Limitations
+
+- The **Workout Logger** fields and the sign-up form are not connected to any storage, so entries are not kept.
+- **Progress Analytics** shows fixed sample figures, not calculated results.
+- `src/routes.jsx` is an older, unused copy of the route table; `App.jsx` is the live one.
+- The Contact page loads its photo from an external site, so it may not always appear.
 
 ---
 
