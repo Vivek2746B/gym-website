@@ -24,7 +24,7 @@
 
 ## Highlights
 
-- **Page routing** set up in one place, in `routes.jsx`.
+- **Page routing** set up in one place, in `App.jsx`.
 - **Reusable components** shared across pages.
 - **Fast dev setup** with Vite and ESLint.
 
@@ -37,8 +37,7 @@ gym-website/
 │   ├── components/   # Reusable UI parts
 │   ├── pages/        # One file per page
 │   ├── styles/       # Stylesheets
-│   ├── App.jsx
-│   ├── routes.jsx    # Page routes
+│   ├── App.jsx       # Page routes
 │   └── index.jsx
 ├── index.html
 ├── package.json
